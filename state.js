@@ -1,0 +1,3 @@
+export const state={level:1,xp:0,gold:120,hp:100,maxHp:100,mp:60,maxMp:60,zone:'Plaine de l’Aube',class:'Guerrier',attack:14,defense:6,alive:true,walking:false,running:false,quest:'Rejoindre le village de Valbrume',kills:0,bossHp:260,bossMax:260,dragon:{level:1,xp:0,element:'Feu',bond:35},inventory:['Épée de voyage','Potion de soin'],settings:{music:true,sfx:true,quality:'normal'},lastDeath:null};
+export function save(){try{localStorage.setItem('sam-game-3d-save',JSON.stringify(state))}catch{}}
+export function load(){try{const s=JSON.parse(localStorage.getItem('sam-game-3d-save')||'null');if(s)Object.assign(state,s)}catch{}}

@@ -1,0 +1,17 @@
+import * as THREE from 'three';
+const mats={plaine:0x77a85c,foret:0x3f7950,montagne:0x888d8b,volcan:0x5b4c46,neige:0xd6e6eb};
+export function createWorld(scene){const group=new THREE.Group();scene.add(group);const groundMat=new THREE.MeshStandardMaterial({color:mats.plaine,roughness:1});const ground=new THREE.Mesh(new THREE.PlaneGeometry(900,900,100,100),groundMat);ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;group.add(ground);
+ // relief doux et collines, calculé sans nuit ni brouillard
+ const pos=ground.geometry.attributes.position;for(let i=0;i<pos.count;i++){const x=pos.getX(i),y=pos.getY(i);pos.setZ(i,Math.sin(x*.014)*Math.cos(y*.012)*2.2+Math.sin(x*.037+y*.02)*.65)}ground.geometry.computeVertexNormals();
+ const trunk=new THREE.MeshStandardMaterial({color:0x60452e}),leaf=new THREE.MeshStandardMaterial({color:0x2f7041}),rock=new THREE.MeshStandardMaterial({color:0x7b8580});
+ for(let i=0;i<95;i++){const x=(Math.random()-.5)*800,z=(Math.random()-.5)*800;if(Math.hypot(x,z)<45)continue;const h=2+Math.random()*4;const t=new THREE.Mesh(new THREE.CylinderGeometry(.25,.4,h,6),trunk);t.position.set(x,h/2,z);t.castShadow=true;group.add(t);const crown=new THREE.Mesh(new THREE.ConeGeometry(1.7+Math.random(),4+Math.random()*2,7),leaf);crown.position.set(x,h+2,z);crown.castShadow=true;group.add(crown)}
+ for(let i=0;i<35;i++){const x=(Math.random()-.5)*800,z=(Math.random()-.5)*800;const r=new THREE.Mesh(new THREE.DodecahedronGeometry(1+Math.random()*3,0),rock);r.position.set(x,.6,z);r.rotation.set(Math.random(),Math.random(),Math.random());r.castShadow=true;group.add(r)}
+ // Village de Valbrume
+ const village=new THREE.Group();village.position.set(0,0,-48);group.add(village);const wall=new THREE.MeshStandardMaterial({color:0xc4a77c}),roof=new THREE.MeshStandardMaterial({color:0x754033}),wood=new THREE.MeshStandardMaterial({color:0x65432c});
+ for(let i=0;i<7;i++){const x=(i%3-1)*13,z=Math.floor(i/3)*11-7;const house=new THREE.Group();const base=new THREE.Mesh(new THREE.BoxGeometry(8,5,7),wall);base.position.y=2.5;base.castShadow=true;house.add(base);const top=new THREE.Mesh(new THREE.ConeGeometry(6,3.5,4),roof);top.position.y=6.5;top.rotation.y=Math.PI/4;top.castShadow=true;house.add(top);const door=new THREE.Mesh(new THREE.BoxGeometry(1.2,2.3,.15),wood);door.position.set(0,1.15,3.58);house.add(door);house.position.set(x,0,z);village.add(house)}
+ // puits central
+ const well=new THREE.Mesh(new THREE.CylinderGeometry(2,2,1.3,12),rock);well.position.set(0,.65,0);village.add(well);
+ const path=new THREE.Mesh(new THREE.PlaneGeometry(7,70),new THREE.MeshStandardMaterial({color:0xb6a17a,roughness:1}));path.rotation.x=-Math.PI/2;path.position.set(0,.025,18);group.add(path);
+ const water=new THREE.Mesh(new THREE.PlaneGeometry(24,150),new THREE.MeshStandardMaterial({color:0x4badd0,roughness:.25,metalness:.2}));water.rotation.x=-Math.PI/2;water.position.set(85,.05,20);group.add(water);
+ const sun=new THREE.DirectionalLight(0xfff1d1,2.2);sun.position.set(-100,180,100);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-180;sun.shadow.camera.right=180;sun.shadow.camera.top=180;sun.shadow.camera.bottom=-180;scene.add(sun);scene.add(new THREE.HemisphereLight(0xd9f1ff,0x61794b,1.5));scene.background=new THREE.Color(0x9ccfe4);
+ return {group,ground,village,groundMat,biome(name){groundMat.color.setHex(mats[name]||mats.plaine)},sun};}

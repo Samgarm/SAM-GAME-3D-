@@ -1,0 +1,4 @@
+let ctx=null,master=null;
+function init(){if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.18;master.connect(ctx.destination)}if(ctx.state==='suspended')ctx.resume()}
+export function tone(freq=220,duration=.12,type='sine',volume=.25){try{init();const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(freq,ctx.currentTime);o.frequency.exponentialRampToValueAtTime(Math.max(35,freq*.55),ctx.currentTime+duration);g.gain.setValueAtTime(volume,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);o.connect(g);g.connect(master);o.start();o.stop(ctx.currentTime+duration)}catch{}}
+export const audio={attack(){tone(170,.16,'sawtooth')},hit(){tone(95,.22,'triangle')},cast(){tone(520,.35,'sine')},step(){tone(90,.04,'triangle',.05)},roar(){tone(65,.8,'sawtooth',.3)},music(){try{init();tone(110,1.2,'sine',.06)}catch{}}};
