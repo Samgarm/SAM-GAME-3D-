@@ -1,0 +1,7 @@
+SAM GAME — VERSION CORRIGÉE
+
+Correction : extension intégrée dans le même bloc JavaScript que le moteur du jeu. Page d'aperçu synchronisée avec index.html.
+
+Inclus : moteur Three.js embarqué, monde 3D, interface tactile, progression, équipement, reliques, sanctuaires secrets, éveils élémentaires, compagnons, armée et sauvegarde locale.
+
+Validation effectuée : syntaxe JavaScript, structure HTML, présence des fichiers PWA et intégrité de l'archive. Le test final sur le téléphone et le déploiement GitHub Pages doit être confirmé sur l'appareil.
