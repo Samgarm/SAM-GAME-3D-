@@ -1,0 +1,16 @@
+SAM GAME - version installable + hors ligne
+Tous les fichiers sont a la RACINE (pas de dossier) : plus simple a envoyer depuis un telephone.
+
+1) Dans ton depot GitHub : Add file > Upload files. Envoie TOUS ces fichiers (ecrase les anciens) :
+   index.html, manifest.webmanifest, service-worker.js,
+   icon-192.png, icon-512.png, maskable-192.png, maskable-512.png, apple-touch-icon.png, favicon-32.png
+   (.nojekyll est facultatif)
+   Supprime l'ancien dossier "icons" s'il existe.
+2) Attends 1 a 2 minutes (GitHub Pages).
+3) Verifie dans Chrome que ces liens s'ouvrent (pas d'erreur 404) :
+   https://TON-PSEUDO.github.io/SAM-GAME/manifest.webmanifest
+   https://TON-PSEUDO.github.io/SAM-GAME/icon-192.png
+4) Ferme completement Chrome, rouvre le lien, attends 10 secondes, menu (3 points) > "Installer l'application".
+   Si une ancienne version est installee : desinstalle-la d'abord, ou Chrome > Parametres du site > Effacer les donnees du site.
+5) Hors ligne : ouvre le jeu UNE fois avec internet, attends 10 secondes, puis coupe le reseau : il se lance quand meme.
+   (L'IA des personnages a besoin d'internet ; sans reseau ils repondent avec des phrases locales.)
