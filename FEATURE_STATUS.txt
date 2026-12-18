@@ -1,0 +1,8 @@
+ASTRAVEN / SAM GAME — BUILD ENRICHI
+- Moteur 3D Three.js existant conservé.
+- Interface tactile et PWA existantes conservées.
+- Nouvelle couche persistante : identité/race/classe/élément, progression XP/niveaux, équipement par emplacements, inventaire, statistiques, entraînement élémentaire, transcendance, journal de quêtes, combats simulés, compagnons, régions, repos, récolte, guilde, réputation, allégeance et fondation de royaume conditionnelle.
+- Export/import de sauvegarde JSON.
+- Le nom Samuel est intégré à la mythologie comme Premier Transcendant.
+- Validation technique locale à effectuer avant publication; pas de test réel sur téléphone dans cette génération.
+- Les modèles 3D détaillés, animation de dragon montable, simulation mondiale complète et multijoueur ne sont pas encore implémentés.
