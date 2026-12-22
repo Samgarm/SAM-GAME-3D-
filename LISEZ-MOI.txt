@@ -1,0 +1,19 @@
+SAM GAME v15 — version multi-fichiers (HTML léger)
+
+Structure :
+  index.html            page légère (aucun code de jeu dedans)
+  css/style.css         styles
+  js/three.js           moteur 3D (ne pas toucher)
+  js/base.js            règles, données, combat de base
+  js/render.js          rendu 3D, modèles, effets
+  js/main.js            boucle principale, titre
+  js/ui.js              interface, menus, éveil (ext)
+  js/world.js           systèmes (armes, âmes, guildes…) + monde ouvert
+  js/royaumes.js        quêtes, dragons, politique, cités, raids, guerres de masse, destinée
+  manifest, icônes, service-worker.js : installation PWA
+
+Pour supprimer/remplacer une fonctionnalité d'une version à l'autre : modifie ou retire le fichier concerné
+(par exemple js/royaumes.js contient tous les royaumes/guerres) et sa ligne <script> dans index.html.
+Ouvrir index.html directement fonctionne (sans serveur). Pour installer en PWA, publie le dossier entier (GitHub Pages).
+
+Dans le jeu : menu > onglet « Destinée » (touche K).
