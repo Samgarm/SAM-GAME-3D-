@@ -1,0 +1,3 @@
+SAM GAME v21 — tous les fichiers à la RACINE : envoie-les TOUS au même endroit (index.html, sg-*.js, sg-style.css, icônes, manifest, service-worker.js).
+sg-royaumes.js = royaumes, quêtes, dragons, politique, cités, raids, guerres, destinée (supprime ce fichier + sa ligne <script> pour retirer ces systèmes).
+Si l'ancienne version s'affiche : vide les données du site (Chrome) ou rouvre 2 fois.
